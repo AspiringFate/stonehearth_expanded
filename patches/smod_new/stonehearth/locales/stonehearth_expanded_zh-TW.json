@@ -16,7 +16,7 @@
       "day": "第 __day__ 天",
       "hearthlings_one": "1 位爐民",
       "hearthlings_other": "__n__ 位爐民",
-      "hosting": "主機",
+      "hosting": "主持遊戲中",
       "in_town": "在城鎮中",
       "join": {
          "ask": "詢問我",
@@ -29,7 +29,7 @@
       "loading_town": "正在載入城鎮",
       "main_menu": "在主選單",
       "multiplayer": "多人遊戲",
-      "new_town": "正在開始新城鎮",
+      "new_town": "正在建立新城鎮",
       "paused": "已暫停",
       "season_day": "__season__，第 __day__ 天",
       "setting": {
@@ -44,10 +44,10 @@
    "game_speed": {
       "capped": "爐民超過 __limit__ 位時停用：在這個速度下，單位無法夠快地尋路。",
       "capped_all": "爐民超過 __limit__ 位（所有城鎮合計）時停用：在這個速度下，單位無法夠快地尋路。",
-      "capped_host": "爐民超過 __limit__ 位（主機的城鎮）時停用：在這個速度下，單位無法夠快地尋路。",
+      "capped_host": "爐民超過 __limit__ 位（房主的城鎮）時停用：在這個速度下，單位無法夠快地尋路。",
       "lowered": "遊戲速度已降為 __speed__x：城鎮有 __n__ 位爐民。",
       "lowered_all": "遊戲速度已降為 __speed__x：所有城鎮合計有 __n__ 位爐民。",
-      "lowered_host": "遊戲速度已降為 __speed__x：主機的城鎮有 __n__ 位爐民。",
+      "lowered_host": "遊戲速度已降為 __speed__x：房主的城鎮有 __n__ 位爐民。",
       "off_2x_4x": "爐民超過 __limit__ 位時，2x 和 4x 會停用：單位無法夠快地尋路。",
       "off_4x": "爐民超過 __limit__ 位時，4x 會停用：單位無法夠快地尋路。"
    },
@@ -64,7 +64,7 @@
          "label": "環境光遮蔽（角落和物體下方的陰影）"
       },
       "fps_limit": {
-         "label": "畫面更新率上限",
+         "label": "幀率上限",
          "value": "__n__ FPS"
       },
       "heading": "Stonehearth Expanded",
@@ -121,7 +121,7 @@
    },
    "mp_host_left": {
       "ok": "確定",
-      "text": "多人遊戲已結束：主機離開了、將你移除，或連線中斷。",
+      "text": "多人遊戲已結束：房主離開了、將你移除，或連線中斷。",
       "title": "多人遊戲已結束"
    },
    "reload_button": {
@@ -137,12 +137,12 @@
       "after_restart": "重新啟動後",
       "ambient_occlusion": "環境光遮蔽",
       "animal_despawn": {
-         "label": "剩餘動物離開",
+         "label": "多餘的野生動物會自動離開",
          "mod_note": "已安裝 Hunter Tweaks，它會自行標記 The Hunter 的狩獵動物。這項設定涵蓋其餘的動物。",
          "off": "關閉",
          "off_text": "原版遊戲：牠們會永遠留下。",
          "on": "開啟",
-         "on_text": "建議。載入儲存檔時也會處理舊的動物。重新馴養的寵物不會再消失。",
+         "on_text": "建議。載入存檔時也會處理舊的動物。重新馴養的寵物不會再消失。",
          "text": "未被獵捕的動物和從陷阱放出的小動物會在一天後離開。寵物和牧場動物會留下。"
       },
       "bar": {
@@ -156,7 +156,7 @@
       "building_expansion": {
          "label": "啟用 Building Expansion",
          "name": "Building Expansion",
-         "text": "工作坊模組：編輯已完成的建築、合併建築、油漆桶等等。"
+         "text": "工作坊模組：支援編輯已完成的建築、合併建築、油漆桶上色等更多功能。"
       },
       "changes_one": "1 項變更（滑鼠移上去查看清單）",
       "changes_other": "__n__ 項變更（滑鼠移上去查看清單）",
@@ -171,7 +171,7 @@
       "combat_expansion": {
          "label": "啟用 Combat Expansion",
          "name": "Combat Expansion",
-         "text": "工作坊模組：為步兵和騎士提供更多武器和角色。"
+         "text": "工作坊模組：為步兵和騎士提供更多武器和職責。"
       },
       "compact_commands": {
          "label": "精簡指令按鈕",
@@ -183,17 +183,17 @@
          "text": "指令按鈕超過 4 個時，改以較小的按鈕分排顯示。僅限這台電腦。"
       },
       "crafter_ladders": {
-         "label": "通往無法到達的材料的梯子",
+         "label": "為無法抵達的材料位置搭建梯子",
          "off": "關閉",
-         "off_text": "原版遊戲：工匠會放棄，稍後再試。",
+         "off_text": "原版遊戲：工匠會放棄前往，並且稍後再試。",
          "on": "開啟",
-         "on_text": "梯子會保留。可以像其他梯子一樣移除。",
+         "on_text": "梯子搭好後會留在原地，可像一般梯子進行手動拆除。",
          "text": "當工匠的材料放在沒有人能走到的地方時，工匠會建造最多兩座梯子通往那裡。"
       },
       "follow_camera": {
          "label": "啟用 Improved Follow Camera",
          "name": "Improved Follow Camera",
-         "text": "工作坊模組：更近的跟隨鏡頭，以及隱藏游標的按鍵。不需要 ACE 也能使用。"
+         "text": "工作坊模組：提供更近的跟隨鏡頭，以及隱藏游標的按鍵。不需要 ACE 也能使用。"
       },
       "force_32bit": "強制使用 32 位元",
       "game": "遊戲",
@@ -203,7 +203,7 @@
          "off_text": "不顯示名稱。單獨按左 Alt 沒有作用。",
          "on": "開啟",
          "on_text": "左 Alt 會顯示和隱藏名稱。",
-         "text": "輕按左 Alt 可顯示或隱藏爐民頭頂上的名字。"
+         "text": "輕按左 Alt 可顯示或隱藏爐民頭頂上的名稱。"
       },
       "integrated_gpu": "（內建顯示：共用系統記憶體）",
       "interface": "介面",
@@ -217,10 +217,10 @@
       "kite_finish": {
          "label": "Expanded 的遠程風箏戰術",
          "off": "關閉",
-         "off_text": "原版遊戲：一旦能再次射擊，就停止後退。",
+         "off_text": "原版遊戲：一旦能再次射擊，就停止後撤。",
          "on": "開啟",
-         "on_text": "牠們會先退完，然後再次射擊。",
-         "text": "敵人靠近時，遠程單位如何後退。敵人也一樣。"
+         "on_text": "他們會先後撤再進行射擊。",
+         "text": "敵人靠近時，遠程單位如何後撤。敵人也一樣。"
       },
       "legend": {
          "budget": "可用上限",
@@ -237,16 +237,16 @@
          "note": "分代式會多用 1.5 到 2 GB 記憶體：僅適合有 16 GB 以上記憶體的電腦。",
          "standard": "標準",
          "standard_text": "原版遊戲。記憶體少於 16 GB 時最佳。",
-         "text": "遊戲如何釋放不再使用的指令碼記憶體。多人遊戲中由主機決定。"
+         "text": "遊戲如何釋放不再使用的指令碼記憶體。多人遊戲中由房主決定。"
       },
       "memory_ram": "記憶體 (RAM)",
       "needs_modern": "需要 Modern 介面引擎",
       "needs_windows10": "需要 Windows 10 或 11",
       "net_compression": {
          "enhanced": "增強",
-         "enhanced_text": "每位玩家的 CPU 用量少約 3 倍，資料量多 1.5 %。",
+         "enhanced_text": "每位玩家的 CPU 用量約降為三分之一，資料量多 1.5 %。",
          "label": "多人遊戲壓縮",
-         "note": "增強模式有助於主機應付更多玩家。",
+         "note": "增強模式有助於容納更多玩家。",
          "standard": "標準",
          "standard_text": "原版遊戲。",
          "text": "你主持的遊戲如何將資料傳送給加入的玩家。"
@@ -271,7 +271,7 @@
       "pet_expansion": {
          "label": "啟用 Pet Expansion",
          "name": "Pet Expansion",
-         "text": "工作坊模組：寵物訓練師職業、更多寵物、寵物床和寵物總覽。"
+         "text": "工作坊模組：新增寵物訓練師職業、更多寵物、寵物床和寵物總覽。"
       },
       "processor": "處理器",
       "ram_lower": "RAM",
@@ -287,7 +287,7 @@
          "off_text": "任何速度、任何城鎮大小。",
          "on": "開啟",
          "on_text": "建議。大型城鎮也能跟上。",
-         "text": "爐民超過 80 位時不能用 4x，超過 100 位時只能用 1x。多人遊戲中由主機決定。"
+         "text": "爐民超過 80 位時不能用 4x，超過 100 位時只能用 1x。多人遊戲中由房主決定。"
       },
       "system_heading": "Stonehearth Expanded",
       "template_layout": {
@@ -301,12 +301,12 @@
       },
       "tip": {
          "after_ok": "按下確定後：",
-         "cpu_not_estimated": "這裡的選項不顯示處理器成本。",
+         "cpu_not_estimated": "此頁的選項不會預估處理器用量。",
          "cpu_share": "最近 __seconds__ 秒的處理器用量（全部 __threads__ 個執行緒）：遊戲 __game__ %，介面 __ui__ %。一個忙碌的執行緒 = __one__ %。",
          "in_use": "目前：遊戲 __game__，介面 __ui__，總計 __total__。",
-         "in_use_budget": "目前：遊戲 __game__，介面 __ui__，總計 __total__。Windows 給遊戲 __budget__。",
+         "in_use_budget": "目前：遊戲 __game__，介面 __ui__，總計 __total__。Windows 分配給遊戲 __budget__。",
          "live_use_is": "即時用量是 __where__。",
-         "no_changes": "沒有待套用的變更。變更這個分頁上的選項，即可在這裡看到它的成本：橘色 = 更多記憶體，綠色 = 釋放。",
+         "no_changes": "沒有待套用的變更。變更這個分頁上的選項，即可在這裡看到它的用量變化：橘色 = 更多記憶體，綠色 = 釋放。",
          "pending_changes": "待套用的變更"
       },
       "ui_gpu_raster": {
@@ -333,12 +333,12 @@
          "zero_mb": "±0 MB"
       },
       "unreachable_storage": {
-         "label": "無法到達的儲存區警告",
+         "label": "無法抵達的儲存區警告",
          "off": "關閉",
          "off_text": "原版遊戲：沒有警告。",
          "on": "開啟",
-         "on_text": "它的視窗會顯示「沒有人能到達這個儲存區」。",
-         "text": "警告沒有任何爐民能到達的儲存區。"
+         "on_text": "其視窗會顯示「沒有人能抵達這個儲存區」。",
+         "text": "警告沒有任何爐民能抵達的儲存區。"
       },
       "video_memory": "顯示記憶體",
       "video_memory_lower": "顯示記憶體",
@@ -362,18 +362,18 @@
       }
    },
    "storage": {
-      "unreachable": "沒有人能到達這個儲存區"
+      "unreachable": "沒有人能抵達這個儲存區"
    },
    "template_layout": {
       "base_game": "Stonehearth",
       "your_templates": "你的模板"
    },
    "title_corner": {
-      "discord_tooltip": "點擊加入 ACE Discord！",
-      "kofi_tooltip": "點擊在 Ko-fi 上支援 ACE！",
+      "discord_tooltip": "點此加入 ACE Discord！",
+      "kofi_tooltip": "點此至 Ko-fi 上支持 ACE！",
       "link_discord": "Stonehearth Expanded Discord",
       "link_github": "GitHub 上的 Stonehearth Expanded",
-      "link_kofi": "在 Ko-fi 上支援這個專案",
+      "link_kofi": "在 Ko-fi 上支持這個專案",
       "link_steam": "Cyber 的其他模組",
       "workshop": "工作坊"
    },
@@ -381,7 +381,7 @@
       "classic_failed_before": "正在使用 Classic 介面（Chrome 54）：Modern 介面在先前的工作階段失敗了（__what__）。__retry__",
       "classic_remembered": "正在使用 Classic 介面（Chrome 54）：__why__。之後的啟動也會使用 Classic。__retry__",
       "classic_this_session": "這次工作階段使用 Classic 介面（Chrome 54）：__why__。下次啟動時會再次嘗試 Modern。",
-      "crash_restart": "介面當機並自行重新啟動（第 __n__ 次，最多 3 次）。遊戲繼續執行。",
+      "crash_restart": "介面當機並已自行重新啟動（第 __n__ 次，最多 3 次）。遊戲將繼續執行。",
       "details_in_log": "詳細資訊在 hook.log。",
       "failed": {
          "crashed_3_times": "它的處理程序在一次工作階段中當機了 3 次",
@@ -399,7 +399,7 @@
          "unknown": "未知的原因"
       },
       "gpu_switched": "介面渲染已切換為 CPU：__why__。一切仍可正常運作。",
-      "page_process_restarted": "Modern 介面一直當機，因此已重新啟動它。之後的啟動會使用 Classic 介面（Chrome 54）。__retry__",
+      "page_process_restarted": "Modern 介面不斷當機，因此已重新啟動。之後啟動時將改用 Classic 介面（Chrome 54）。__retry__",
       "retry": "若要再次嘗試，請在「設定 > 圖像 > 介面引擎」中選擇 Modern。",
       "warning_title": "介面警告",
       "why": {
