@@ -302,9 +302,10 @@ for _, C in ipairs(CASES) do
    print(C.name .. ' C ok')
 end
 -- D (ACE): another mod's pass-through wrapper of the target score in the slot. Rogue (Workshop 3817675108) wraps
--- _calculate_target_cost_benefit at its server init (rogue/rogue_server.lua:42-45: a hidden target scores 0, all else goes
--- to the function under it). PATCH 23 goes over it (GitHub issue #26: with Rogue the fix stood down, party members kept a
--- fled snake as their target for good, and ACE's join_combat sent their party mates in an aggressive stance to them all night).
+-- _calculate_target_cost_benefit at its server init (a hidden target scores 0, all else goes to the function under it):
+-- at rogue/rogue_server.lua:42-45 before Rogue's update of Dec 20, 2026, at 80-83 after it. PATCH 23 goes over it wherever
+-- it is in that file (GitHub issue #26: with Rogue the fix stood down, party members kept a fled snake as their target for
+-- good, and ACE's join_combat sent their party mates in an aggressive stance to them all night).
 -- A wrapper from any other file still stands it down.
 do
    local C = CASES[1]
@@ -317,30 +318,49 @@ do
       assert(loadstring(src, chunk))(FX)
       return FX._calculate_target_cost_benefit
    end
-   local Fr = load_observer(C.src, C.chunk)
-   local rogue = wrap(Fr, '@rogue/rogue_server.lua', 41)
-   apply(C.fix_src, C.fix_chunk, Fr, cfg_of(C, C.on))
-   expect(has(C.tag .. ': applied') and has('rogue/rogue_server.lua') and Fr._calculate_target_cost_benefit ~= rogue, 'ACE D: applied over Rogue\'s wrapper')
-   do
-      local w = world(Fr)
-      local cougar = scenario_flee(w)
-      advance(9000)
-      expect(w.primary() == cougar, 'ACE D: still the target inside the grace')
-      advance(2000)
-      expect(w.primary() == nil and w.task() == nil, 'ACE D: dropped when the grace ran out (over Rogue)')
+   -- the function starts on the line after `line`: 42-45 before Rogue's Dec 20 update, 80-83 after it, 150-153 anywhere else
+   for _, R in ipairs({ { line = 41, what = 'lines 42-45, before Rogue\'s Dec 20 update' },
+                        { line = 79, what = 'lines 80-83, Rogue\'s Dec 20 update' },
+                        { line = 149, what = 'lines 150-153, anywhere else in the file' } }) do
+      local tag = 'ACE D (' .. R.what .. ')'
+      local Fr = load_observer(C.src, C.chunk)
+      local rogue = wrap(Fr, '@rogue/rogue_server.lua', R.line)
+      local info = debug.getinfo(rogue, 'S')
+      expect(info.linedefined == R.line + 1 and info.lastlinedefined == R.line + 4, tag .. ': the wrapper is on those lines')
+      apply(C.fix_src, C.fix_chunk, Fr, cfg_of(C, C.on))
+      expect(has(C.tag .. ': applied') and has('rogue/rogue_server.lua') and Fr._calculate_target_cost_benefit ~= rogue, tag .. ': applied over Rogue\'s wrapper')
+      do
+         local w = world(Fr)
+         local cougar = scenario_flee(w)
+         advance(9000)
+         expect(w.primary() == cougar, tag .. ': still the target inside the grace')
+         advance(2000)
+         expect(w.primary() == nil and w.task() == nil, tag .. ': dropped when the grace ran out (over Rogue)')
+      end
+      do
+         local w = world(Fr)
+         local ghost = entity('ghost', pt(5, 0, 0)); ghost.menace = 10; ghost.hidden = true
+         w.see(ghost)
+         expect(Fr._calculate_target_cost_benefit(w.obs, pt(0, 0, 0), ghost, 10) == 0, tag .. ': Rogue\'s hidden target still scores 0 under ours')
+         ghost.hidden = nil
+         expect(Fr._calculate_target_cost_benefit(w.obs, pt(0, 0, 0), ghost, 10) > 0, tag .. ': the same target not hidden scores as ACE')
+      end
+      print(tag .. ' ok')
    end
-   do
-      local w = world(Fr)
-      local ghost = entity('ghost', pt(5, 0, 0)); ghost.menace = 10; ghost.hidden = true
-      w.see(ghost)
-      expect(Fr._calculate_target_cost_benefit(w.obs, pt(0, 0, 0), ghost, 10) == 0, 'ACE D: Rogue\'s hidden target still scores 0 under ours')
-      ghost.hidden = nil
-      expect(Fr._calculate_target_cost_benefit(w.obs, pt(0, 0, 0), ghost, 10) > 0, 'ACE D: the same target not hidden scores as ACE')
+   do   -- a Windows-style full path to the same file
+      local Fr = load_observer(C.src, C.chunk)
+      local rogue = wrap(Fr, '@C:\\Steam\\steamapps\\workshop\\content\\253250\\3817675108\\rogue\\rogue_server.lua', 79)
+      apply(C.fix_src, C.fix_chunk, Fr, cfg_of(C, C.on))
+      expect(has(C.tag .. ': applied') and Fr._calculate_target_cost_benefit ~= rogue, 'ACE D: applied over Rogue\'s wrapper (Windows path)')
    end
    local Fu = load_observer(C.src, C.chunk)
    local other = wrap(Fu, '@some_mod/some_mod_server.lua', 41)
    apply(C.fix_src, C.fix_chunk, Fu, cfg_of(C, C.on))
    expect(has(C.tag .. ': NOT applied (FindTargetObserver is not the') and Fu._calculate_target_cost_benefit == other, 'ACE D: another file\'s wrapper -> not applied')
+   local Fs = load_observer(C.src, C.chunk)   -- another file with the same name in another mod's folder
+   local similar = wrap(Fs, '@some_mod/rogue/rogue_server.lua.bak', 79)
+   apply(C.fix_src, C.fix_chunk, Fs, cfg_of(C, C.on))
+   expect(has(C.tag .. ': NOT applied (FindTargetObserver is not the') and Fs._calculate_target_cost_benefit == similar, 'ACE D: a file only named like Rogue\'s -> not applied')
    print('ACE D ok')
 end
 print('PASS')
