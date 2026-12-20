@@ -354,6 +354,21 @@ end
 -- it skips a fix of its own when another patch holds a function that fix pins (also patches of ours, e.g. PATCH 38 /
 -- 31), and on such boots a fix of ours that stood down because that mod was installed left the bug to nobody (night
 -- check 2026-12-05). Only the file's path is read (debug.getinfo, as same_span).
+-- True when fn was defined in the file whose path ends with the given mod folder and file (only the file's path is
+-- read, debug.getinfo as same_span), whatever lines it is on: for another mod's pass-through wrapper that may move
+-- within its file from one version of that mod to the next.
+local function from_mod_file(fn, mod_file)
+   if type(fn) ~= 'function' or not debug or not debug.getinfo then
+      return false
+   end
+   local info = debug.getinfo(fn, 'S')
+   if info == nil or type(info.source) ~= 'string' then
+      return false
+   end
+   local src = (info.source:gsub('\\', '/'))
+   return src:sub(-#mod_file - 1) == '/' .. mod_file or src == '@' .. mod_file or src == mod_file
+end
+
 local function twin_holds(fn, twin_file)
    if type(fn) ~= 'function' or not debug or not debug.getinfo then
       return false
@@ -2695,13 +2710,15 @@ local function fix_stale_target_drop_ace()
    -- over that wrapper (the other four spans check ACE's file) and the result is ours over ACE's. Ours first: its pin sees
    -- ours and skips (a cost only, nothing else of that mod's).
    local over_v1447 = twin_holds(FTO._on_sensor_contents_changed, 'v1447_empty_aggro.lua')
-   -- Rogue (Workshop 3817675108) wraps _calculate_target_cost_benefit at its server init (rogue/rogue_server.lua:42-45):
-   -- a hidden target scores 0, every other call goes to the function under it with the same arguments. With Rogue
-   -- installed the slot was not ACE's, so this fix stood down and party members kept a fled hostile as their primary
-   -- target for good; ACE's join_combat (any party member with a target counts as fighting) then sent the others in an
-   -- aggressive stance to them all night, out of bed and back (GitHub issue #26). Ours wraps the function under it, so
-   -- it goes over Rogue's the same way (the other four spans still check ACE's file): Rogue's check runs under ours.
-   local over_rogue = same_span(FTO._calculate_target_cost_benefit, 'rogue/rogue_server.lua', 42, 45)
+   -- Rogue (Workshop 3817675108) wraps _calculate_target_cost_benefit at its server init: a hidden target scores 0, every
+   -- other call goes to the function under it with the same arguments. The wrapper was at rogue/rogue_server.lua:42-45
+   -- and moved to 80-83 in Rogue's update of Dec 20, 2026, so Rogue's wrapper is known by its file only, not its lines:
+   -- that fits both versions and later moves within the file. With Rogue installed the slot was not ACE's, so this fix
+   -- stood down and party members kept a fled hostile as their primary target for good; ACE's join_combat (any party
+   -- member with a target counts as fighting) then sent the others in an aggressive stance to them all night, out of bed
+   -- and back (GitHub issue #26). Ours wraps the function under it, so it goes over Rogue's the same way (the other four
+   -- spans still check ACE's file): Rogue's check runs under ours.
+   local over_rogue = from_mod_file(FTO._calculate_target_cost_benefit, 'rogue/rogue_server.lua')
    if not (over_rogue or same_span(FTO._calculate_target_cost_benefit, FTO_ACE_FILE, 620, 691))
          or not (over_v1447 or same_span(FTO._on_sensor_contents_changed, FTO_ACE_FILE, 397, 406))
          or not same_span(FTO._update_all_target_scores, FTO_ACE_FILE, 321, 337)
