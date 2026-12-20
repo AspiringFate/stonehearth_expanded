@@ -113,7 +113,8 @@ public static class L {
     static FontFamily Family(string names) {
         if (string.IsNullOrWhiteSpace(names)) return null;
         foreach (string n in names.Split(',')) {
-            try { var f = new FontFamily(n.Trim()); if (f.Name.Equals(n.Trim(), StringComparison.OrdinalIgnoreCase)) return f; } catch (ArgumentException) { }
+            string t = n.Trim();
+            try { var f = new FontFamily(t); if (f.Name.Equals(t, StringComparison.OrdinalIgnoreCase) || f.GetName(1033).Equals(t, StringComparison.OrdinalIgnoreCase)) return f; } catch (ArgumentException) { }
         }
         return null;
     }
